@@ -26,6 +26,7 @@ export function BirthdaySelect({
   labels,
   invalid,
   describedBy,
+  hintId,
 }: {
   month: string
   day: string
@@ -34,9 +35,14 @@ export function BirthdaySelect({
   /** 送出後標紅：只標還沒選的那格；月、日都選了卻組不成日期時兩格都標 */
   invalid?: boolean
   describedBy?: string
+  /** 一直顯示的說明文字（例如「生日當密碼用」），讓螢幕閱讀器也念得到 */
+  hintId?: string
 }) {
-  const bad = (value: string) =>
-    invalid && (value === '' || (month !== '' && day !== '')) ? { 'aria-invalid': true as const, 'aria-describedby': describedBy } : {}
+  const bad = (value: string) => {
+    const flagged = invalid && (value === '' || (month !== '' && day !== ''))
+    const ids = [hintId, flagged ? describedBy : undefined].filter(Boolean).join(' ')
+    return { ...(flagged ? { 'aria-invalid': true as const } : {}), ...(ids ? { 'aria-describedby': ids } : {}) }
+  }
   return (
     <span className="rsvp-birthday">
       <select value={month} onChange={(e) => onChange({ month: e.target.value })} aria-label={labels.month} {...bad(month)}>

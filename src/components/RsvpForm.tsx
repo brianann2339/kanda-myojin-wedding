@@ -226,9 +226,16 @@ export function RsvpForm({ onSubmitted }: { onSubmitted?: () => void }) {
                   onChange={(next) => update(p.id, { ...(next.month !== undefined ? { bm: next.month } : {}), ...(next.day !== undefined ? { bd: next.day } : {}) })}
                   invalid={miss('birthday')}
                   describedBy={errId('birthday')}
+                  hintId={`rsvp-${p.id}-birthday-hint`}
                 />
-                {/* 月、日都選了卻組不成日期（例如 4 月 31 日）時，說清楚是日期不存在，而不是沒填 */}
-                {note('birthday', p.bm && p.bd ? f.errBirthday : f.fieldMissing)}
+                {/* 生日格是三列 subgrid（題目／選單／訊息），說明與紅字要一起放在第三列，不能各佔一格 */}
+                <div className="rsvp-cell-foot">
+                  <span className="rsvp-hint" id={`rsvp-${p.id}-birthday-hint`}>
+                    {f.birthdayHint}
+                  </span>
+                  {/* 月、日都選了卻組不成日期（例如 4 月 31 日）時，說清楚是日期不存在，而不是沒填 */}
+                  {note('birthday', p.bm && p.bd ? f.errBirthday : f.fieldMissing)}
+                </div>
               </div>
               <label {...cell('ceremony')}>
                 <span id={labelId('ceremony')}>{f.colCeremony}</span>

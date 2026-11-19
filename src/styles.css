@@ -2338,6 +2338,25 @@ a.channel:hover .channel-go {
   background: #fbefec;
 }
 
+/* 生日格下方一直顯示的灰色說明；送出時沒填，紅字接在它下面。
+   底下留距離，說明才不會被看成是下一題「神前式」的 */
+.rsvp-cell-foot {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  margin-bottom: 0.5rem;
+}
+
+.rsvp-cell-foot .rsvp-missing {
+  margin-bottom: 0;
+}
+
+.rsvp-hint {
+  font-size: 0.6875rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
 .rsvp-missing {
   font-size: 0.75rem;
   font-weight: 700;
