@@ -402,7 +402,7 @@ export const wedding = {
     hero: {
       /** 新人自備的浮世繪風畫像（2026-09-04 版），自有圖片、無需出處標示。
        *  v3（2026-10-14）：左側直書日期依明神会館指正由「令和六年八月」改為「令和九年三月」，只重畫九、三兩字（jpegtran -drop 無損嵌入） */
-      src: asset('images/hero-ukiyoe-couple-v3.jpg'),
+      src: asset('images/hero-ukiyoe-couple-v4.jpg'),
       credit: null as string | null,
       creditUrl: null as string | null,
     },
